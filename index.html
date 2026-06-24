@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quarterly Cashback Tracker 2026</title>
+  <style>
+    :root {
+      --chase-color: #117aca;
+      --chase-light: #e8f3fc;
+      --chase-mid: #c5dff6;
+      --citi-color: #003b70;
+      --citi-light: #e8eef5;
+      --citi-mid: #b8cfe0;
+      --discover-color: #e06400;
+      --discover-light: #fef3e8;
+      --discover-mid: #f9d4ab;
+      --usbank-color: #c41f3e;
+      --usbank-light: #fce8ec;
+      --usbank-mid: #f4b8c2;
+      --paypal-color: #003087;
+      --paypal-light: #dce8f7;
+      --paypal-mid: #9ab8d8;
+      --bilt-color: #1c1c1e;
+      --bilt-light: #f0f0f2;
+      --bilt-mid: #b0b0b8;
+      --bg: #f0f2f7;
+      --card-bg: #ffffff;
+      --text: #1a1a2e;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 14px;
+      --shadow: 0 2px 14px rgba(0,0,0,0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 20px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ── HEADER ─────────────────────────────── */
+    header { text-align: center; margin-bottom: 28px; }
+
+    .year-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 14px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    header h1 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px; }
+    header p  { color: var(--text-muted); margin-top: 5px; font-size: 0.92rem; }
+
+    /* ── ACTIVATION BANNER ──────────────────── */
+    .reminder {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 1px solid #f59e0b;
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+    .reminder-icon { font-size: 1.2rem; flex-shrink: 0; }
+    .reminder-text strong { display: block; margin-bottom: 2px; }
+
+    /* ── LEGEND ─────────────────────────────── */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+    .legend-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── SAVE BAR ───────────────────────────── */
+    .save-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-bg);
+      border: 1.5px solid var(--usbank-mid);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .save-bar-text { font-size: 0.87rem; color: var(--text-muted); line-height: 1.5; }
+    .save-bar-text strong { color: var(--text); display: block; margin-bottom: 3px; font-size: 0.92rem; }
+
+    .save-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--usbank-color);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 11px 24px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(196,31,62,0.3);
+      flex-shrink: 0;
+    }
+    .save-btn:hover  { background: #a3182f; box-shadow: 0 5px 16px rgba(196,31,62,0.38); }
+    .save-btn:active { transform: scale(0.97); }
+    .save-btn.saved  { background: #16a34a; box-shadow: 0 3px 10px rgba(22,163,74,0.3); }
+
+    .saved-at {
+      font-size: 0.74rem;
+      color: #16a34a;
+      margin-top: 4px;
+      display: none;
+      font-weight: 600;
+    }
+    .saved-at.visible { display: block; }
+
+    .save-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .copy-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: white;
+      color: #4f46e5;
+      border: 2px solid #c7d2fe;
+      border-radius: 9px;
+      padding: 9px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.15s;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(99,102,241,0.1);
+      width: 100%;
+      font-family: inherit;
+    }
+    .copy-link-btn:hover  { background: #eef2ff; border-color: #818cf8; box-shadow: 0 4px 12px rgba(99,102,241,0.2); }
+    .copy-link-btn:active { transform: scale(0.97); }
+    .copy-link-btn.copied { background: #f0fdf4; color: #16a34a; border-color: #86efac; box-shadow: 0 2px 6px rgba(22,163,74,0.15); }
+
+    .link-loaded-banner {
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      border: 1.5px solid #818cf8;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      color: #4338ca;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .link-loaded-banner.visible { display: flex; }
+
+    /* ── SECTION LABELS ─────────────────────── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-label h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .section-label .quarter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f59e0b;
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .section-label .quarter-chip.ref {
+      background: #6b7280;
+    }
+    .section-divider {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── CARD GRID ──────────────────────────── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 900px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .card-grid { grid-template-columns: 1fr; } }
+
+    .cashback-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Card header stripe */
+    .card-header {
+      padding: 14px 16px 12px;
+      color: white;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card-header-chase   { background: var(--chase-color); }
+    .card-header-citi    { background: var(--citi-color); }
+    .card-header-disc    { background: var(--discover-color); }
+    .card-header-usbank  { background: var(--usbank-color); }
+
+    .card-header-name { font-size: 0.88rem; font-weight: 700; line-height: 1.25; }
+    .card-header-sub  { font-size: 0.7rem; opacity: 0.8; margin-top: 3px; font-weight: 400; }
+
+    /* Bank / card logo badge */
+    .card-logo-wrap {
+      background: rgba(255,255,255,0.96);
+      border-radius: 9px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.22);
+    }
+    .card-logo {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Card body */
+    .card-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+
+    /* Categories list */
+    .cat-list { display: flex; flex-direction: column; gap: 5px; }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+      width: fit-content;
+    }
+    .cat-pill.chase   { background: var(--chase-light);   color: var(--chase-color); }
+    .cat-pill.citi    { background: var(--citi-light);    color: var(--citi-color); }
+    .cat-pill.disc    { background: var(--discover-light);color: var(--discover-color); }
+    .cat-pill.usbank  { background: var(--usbank-light);  color: var(--usbank-color); }
+
+    /* Divider inside card */
+    .card-divider { height: 1px; background: var(--border); margin: 0 -16px; }
+
+    /* Amount Spent field */
+    .amount-section { display: flex; flex-direction: column; gap: 5px; }
+
+    .amount-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+
+    .amount-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .amount-input-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .amount-input-wrap::before {
+      content: '$';
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    input.amount-input {
+      width: 100%;
+      padding: 8px 10px 8px 22px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: #fafafa;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      font-family: inherit;
+    }
+    input.amount-input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+      background: white;
+    }
+    input.amount-input.unsaved { border-style: dashed; }
+
+    /* Progress bar under amount input */
+    .spend-progress { margin-top: 4px; }
+    .progress-track {
+      height: 5px;
+      background: #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.4s ease;
+      background: #22c55e;
+    }
+    .progress-fill.mid    { background: #f59e0b; }
+    .progress-fill.high   { background: #ef4444; }
+    .progress-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      text-align: right;
+    }
+
+    /* Cap note */
+    .cap-note {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* US Bank Dropdowns */
+    .usb-picks { display: flex; flex-direction: column; gap: 8px; }
+
+    .usb-pick-group { display: flex; flex-direction: column; gap: 4px; }
+
+    .usb-pick-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .usb-pick-label.five-pct-label { color: var(--usbank-color); }
+    .usb-pick-label.two-pct-label  { color: #7c3aed; }
+
+    select.usb-select {
+      display: block;
+      width: 100%;
+      padding: 7px 26px 7px 10px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--text);
+      background: #fff;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      font-family: inherit;
+    }
+    select.usb-select.five-pct { border-color: var(--usbank-mid); }
+    select.usb-select.two-pct  { border-color: #c4b5fd; }
+    select.usb-select:focus    { border-color: var(--usbank-color); box-shadow: 0 0 0 3px rgba(196,31,62,0.1); }
+    select.usb-select.two-pct:focus { border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124,58,237,0.1); }
+    select.usb-select.unsaved  { border-style: dashed; }
+
+    footer {
+      text-align: center;
+      font-size: 0.73rem;
+      color: #9ca3af;
+      margin-top: 30px;
+    }
+
+    /* ── ACTIVATED CHECKBOX ─────────────────── */
+    .cap-note-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .cap-note-text { transition: color 0.2s; }
+    .cap-note-text.is-activated { color: #15803d; font-weight: 600; }
+
+    .activated-check-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .activated-check-row input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: #16a34a;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .activated-check-row label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: color 0.2s;
+      user-select: none;
+    }
+
+    .activated-check-row.checked label { color: #16a34a; }
+
+    /* ── PAYPAL / BILT CARD STYLES ─────────────── */
+    .card-header-paypal { background: var(--paypal-color); }
+    .cat-pill.paypal    { background: var(--paypal-light); color: var(--paypal-color); }
+    .card-header-bilt   { background: linear-gradient(135deg, #2a2a2e, #1c1c1e); }
+    .cat-pill.bilt      { background: var(--bilt-light);  color: var(--bilt-color); }
+
+    /* PayPal combobox (editable dropdown) */
+    .paypal-cat-input {
+      display: block;
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid var(--paypal-mid);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: var(--text);
+      background: white;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      font-family: inherit;
+    }
+    .paypal-cat-input:focus {
+      border-color: var(--paypal-color);
+      box-shadow: 0 0 0 3px rgba(0,48,135,0.1);
+    }
+    .paypal-cat-input.unsaved { border-style: dashed; }
+
+    /* Monthly section chip */
+    .quarter-chip.monthly { background: #0070e0; }
+
+    /* Flexible grid for monthly section (2 or 3 cards) */
+    .card-grid-2col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    @media (max-width: 900px) { .card-grid-2col { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .card-grid-2col { grid-template-columns: 1fr; } }
+
+    /* Banner transitions */
+    .reminder { transition: background 0.4s, border-color 0.4s; }
+    .reminder.all-done {
+      background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+      border-color: #16a34a;
+    }
+    .reminder.all-done .reminder-icon-el::after { content: '✅'; }
+    .reminder-icon-el { font-size: 1.2rem; flex-shrink: 0; }
+
+    /* Card header activated badge */
+    .card-header { position: relative; }
+    .activated-badge {
+      display: none;
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: rgba(255,255,255,0.25);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+      backdrop-filter: blur(4px);
+    }
+    .activated-badge.visible { display: inline-block; }
+
+    /* ══ CASHBACK SITES SECTION ═══════════════════════════════ */
+    .cashback-section {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1.5px solid #e0e7ff;
+      box-shadow: var(--shadow);
+      padding: 20px 22px 18px;
+      margin-bottom: 18px;
+    }
+    .cashback-section-hdr {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .cashback-section-hdr h2 { font-size: 1rem; font-weight: 800; }
+    .cashback-section-hdr p  { font-size: 0.8rem; color: var(--text-muted); }
+    .cashback-search-row {
+      display: flex;
+      gap: 10px;
+    }
+    .cashback-search-input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fafafa;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .cashback-search-input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+      background: white;
+    }
+    .cashback-search-btn {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 22px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      white-space: nowrap;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+    .cashback-search-btn:hover  { opacity: 0.88; }
+    .cashback-search-btn:active { transform: scale(0.97); }
+
+    .cashback-results { display: none; margin-top: 16px; }
+    .cashback-results-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .retailer-chip {
+      background: #eef2ff;
+      color: #4338ca;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid #c7d2fe;
+    }
+    .open-all-btn {
+      background: white;
+      color: #4f46e5;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .open-all-btn:hover { background: #eef2ff; border-color: #818cf8; }
+    .cashback-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .cashback-table th {
+      text-align: left;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .cashback-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #f3f4f6;
+      vertical-align: middle;
+    }
+    .cashback-table tr:last-child td { border-bottom: none; }
+    .cashback-table tr:hover td { background: #fafbff; }
+    .portal-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .portal-logo-sm {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      flex-shrink: 0;
+      background: white;
+      padding: 2px;
+    }
+    .portal-name-text { font-weight: 600; font-size: 0.85rem; }
+    .open-rate-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f5f3ff;
+      color: #5b21b6;
+      border: 1.5px solid #ddd6fe;
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .open-rate-link:hover { background: #ede9fe; border-color: #a78bfa; }
+    .portal-rate-badge {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: #d1fae5;
+      color: #065f46;
+      border: 1.5px solid #6ee7b7;
+      letter-spacing: -0.2px;
+    }
+    .portal-rate-badge.rate-mid {
+      background: #fef9c3;
+      color: #78350f;
+      border-color: #fde68a;
+    }
+    .portal-rate-badge.rate-none {
+      background: #f3f4f6;
+      color: #9ca3af;
+      border-color: #e5e7eb;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+    .portal-rate-badge.rate-best {
+      background: #d1fae5;
+      color: #065f46;
+      border-color: #34d399;
+      box-shadow: 0 0 0 2px #a7f3d0;
+    }
+    .rate-disclaimer {
+      font-size: 0.67rem;
+      color: #9ca3af;
+      margin: 6px 10px 2px;
+      font-style: italic;
+    }
+
+    /* ══ SMART CARD PICKER ════════════════════════════════════ */
+    .picker-section {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      border: 1.5px solid #d1fae5;
+      box-shadow: var(--shadow);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+    }
+    .picker-section-hdr {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .picker-section-hdr h2 { font-size: 1rem; font-weight: 800; }
+    .picker-section-hdr p  { font-size: 0.8rem; color: var(--text-muted); }
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 9px;
+    }
+    .picker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fdf9;
+      border: 1px solid #d1fae5;
+      border-radius: 9px;
+      padding: 9px 12px;
+    }
+    .picker-cat-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .picker-cat-info { flex: 1; min-width: 0; }
+    .picker-cat-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .picker-cat-rate {
+      font-size: 0.7rem;
+      color: #16a34a;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .picker-card-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      background: white;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .picker-card-name {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      max-width: 80px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .picker-empty {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 8px 0;
+    }
+    /* Retailer-mode result table */
+    .picker-match-table { width: 100%; border-collapse: collapse; }
+    .picker-match-table th {
+      text-align: left;
+      font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .picker-match-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #f3f4f6;
+      vertical-align: middle;
+    }
+    .picker-match-table tr:last-child td { border-bottom: none; }
+    .picker-match-table tr:hover td { background: #f8fdf9; }
+    .match-card-cell { display: flex; align-items: center; gap: 8px; }
+    .match-card-logo {
+      width: 28px; height: 28px; border-radius: 6px;
+      border: 1px solid var(--border); object-fit: contain;
+      background: white; padding: 2px; flex-shrink: 0;
+    }
+    .match-card-name { font-weight: 600; font-size: 0.85rem; }
+    .match-rate-badge {
+      display: inline-block;
+      background: #dcfce7; color: #15803d;
+      font-weight: 800; font-size: 0.82rem;
+      padding: 3px 10px; border-radius: 20px;
+      border: 1px solid #bbf7d0; white-space: nowrap;
+    }
+    .match-rate-badge.rate-mid { background: #fef9c3; color: #92400e; border-color: #fef08a; }
+    .match-note-text { font-size: 0.72rem; color: var(--text-muted); }
+    .no-match-box {
+      background: #fafafa; border: 1.5px dashed var(--border);
+      border-radius: 10px; padding: 14px 16px;
+      font-size: 0.82rem; color: var(--text-muted); line-height: 1.6;
+    }
+    .no-match-box strong { color: var(--text); }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ════════════════════════════════════════════════ -->
+<header>
+  <div class="year-badge">2026</div>
+  <h1>💳 Quarterly Cashback Tracker</h1>
+  <p>Chase Freedom · Citi Dividend · Discover IT · US Bank Cash+ · PayPal Debit</p>
+</header>
+
+<!-- ══ CASHBACK SITES SEARCH ════════════════════════════════ -->
+<div class="cashback-section">
+  <div class="cashback-section-hdr">
+    <h2>🔍 Cashback Sites</h2>
+    <p>Compare portal rates for any retailer — click a row to open that site</p>
+  </div>
+  <div class="cashback-search-row">
+    <input type="text" id="retailerInput" class="cashback-search-input"
+           placeholder="Enter retailer name (e.g. Amazon, Nike, Target, Best Buy…)"
+           onkeydown="if(event.key==='Enter') searchCashback()" />
+    <button class="cashback-search-btn" onclick="searchCashback()">🔍 Search</button>
+  </div>
+  <div class="cashback-results" id="cashbackResults">
+    <div class="cashback-results-hdr">
+      <span class="retailer-chip">Results for: <strong id="retailerLabel"></strong></span>
+      <button class="open-all-btn" onclick="openAllPortals()">↗ Open All 5 Sites</button>
+    </div>
+    <table class="cashback-table">
+      <thead>
+        <tr>
+          <th style="width:40%">Portal</th>
+          <th style="text-align:center">Cashback Rate</th>
+          <th style="text-align:right"></th>
+        </tr>
+      </thead>
+      <tbody id="cashbackTableBody"></tbody>
+    </table>
+    <p class="rate-disclaimer">† Rates are approximate and change frequently. Click a row to verify live rates.</p>
+  </div>
+</div>
+
+<!-- ══ SMART CARD PICKER ════════════════════════════════════ -->
+<div class="picker-section" id="pickerSection" style="display:none">
+  <div class="picker-section-hdr">
+    <h2 id="pickerTitle">💡 Best Card to Use</h2>
+    <p id="pickerSubtitle">Based on your current 5% category selections</p>
+  </div>
+  <div class="picker-grid" id="pickerGrid">
+    <span class="picker-empty">Save your selections to see recommendations.</span>
+  </div>
+</div>
+
+<div class="reminder" id="reminderBanner">
+  <span class="reminder-icon-el">⚡</span>
+  <div class="reminder-text">
+    <strong id="bannerTitle">Q3 2026 is active — remember to activate your categories!</strong>
+    <span id="bannerDetail">Chase, Citi, and Discover all require activation each quarter. Deadline: Sep 14, 2026.</span>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot" style="background:var(--chase-color)"></span>Chase Freedom Flex</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--citi-color)"></span>Citi Dividend</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--discover-color)"></span>Discover IT</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--usbank-color)"></span>US Bank Cash+</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--paypal-color)"></span>PayPal Debit (Monthly)</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--bilt-color)"></span>Bilt Obsidian (Monthly)</div>
+</div>
+
+<!-- ══ LINK LOADED NOTICE ══════════════════════════════════════ -->
+<div class="link-loaded-banner" id="linkLoadedBanner">
+  🔗 Settings restored from shared link and saved to this browser.
+</div>
+
+<!-- ══ SAVE BAR ═══════════════════════════════════════════════ -->
+<div class="save-bar">
+  <div class="save-bar-text">
+    <strong>💾 Your Selections &amp; Spending</strong>
+    Enter amounts, choose US Bank categories, and mark cards activated. Save stores everything in this browser. Use <em>Copy Link</em> to get a URL that restores your exact settings on any device.
+    <span class="saved-at" id="savedAt"></span>
+  </div>
+  <div class="save-btn-group">
+    <button class="save-btn" id="saveBtn" onclick="saveAll()">
+      💾 Save My Selections
+    </button>
+    <button class="copy-link-btn" id="copyLinkBtn" onclick="copyLink()">
+      🔗 Copy Link with My Settings
+    </button>
+  </div>
+</div>
+
+<!-- ══ Q3 2026 — CURRENT QUARTER ═════════════════════════════ -->
+<div class="section-label">
+  <h2>Q3 2026 &nbsp;·&nbsp; Jul – Sep 2026</h2>
+  <span class="quarter-chip">▶ Current Quarter</span>
+  <span class="section-divider"></span>
+</div>
+
+<div class="card-grid" id="currentGrid">
+
+  <!-- Chase Freedom Flex -->
+  <div class="cashback-card">
+    <div class="card-header card-header-chase">
+      <div class="card-logo-wrap"><img class="card-logo" src="https://logo.clearbit.com/chase.com" onerror="this.style.display='none'" alt="Chase"></div>
+      <div>
+        <div class="card-header-name">Chase Freedom Flex</div>
+        <div class="card-header-sub">5% up to $1,500 · Must activate</div>
+      </div>
+      <span class="activated-badge" id="badge-chase">✅ Activated</span>
+    </div>
+    <div class="card-body">
+      <div class="cat-list">
+        <span class="cat-pill chase">⛽ Gas Stations &amp; EV Charging</span>
+        <span class="cat-pill chase">🚌 Public Transit</span>
+        <span class="cat-pill chase">🎭 Select Live Entertainment</span>
+        <span class="cat-pill chase">🌍 United Way Donations</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="amount-section">
+        <div class="amount-label">Amount Spent</div>
+        <div class="amount-row">
+          <div class="amount-input-wrap">
+            <input type="number" class="amount-input" id="amt-chase" placeholder="0.00" min="0" max="1500" step="0.01" oninput="updateProgress('chase', 1500); markUnsaved(this)" />
+          </div>
+          <span style="font-size:0.72rem;color:var(--text-muted);white-space:nowrap;">/ $1,500</span>
+        </div>
+        <div class="spend-progress">
+          <div class="progress-track"><div class="progress-fill" id="prog-chase" style="width:0%"></div></div>
+          <div class="progress-label" id="prog-chase-label">$0 of $1,500</div>
+        </div>
+      </div>
+      <div class="cap-note-row">
+        <span class="cap-note-text" id="capnote-chase">Activate at chase.com · Reverts to 1% after $1,500</span>
+        <div class="activated-check-row" id="checkrow-chase">
+          <input type="checkbox" id="chk-chase" onchange="onActivate('chase'); markUnsaved(this)" />
+          <label for="chk-chase">Activated</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Citi Dividend -->
+  <div class="cashback-card">
+    <div class="card-header card-header-citi">
+      <div class="card-logo-wrap"><img class="card-logo" src="https://logo.clearbit.com/citi.com" onerror="this.style.display='none'" alt="Citi"></div>
+      <div>
+        <div class="card-header-name">Citi Dividend</div>
+        <div class="card-header-sub">5% · $6,000 annual cap ($300 max)</div>
+      </div>
+      <span class="activated-badge" id="badge-citi">✅ Activated</span>
+    </div>
+    <div class="card-body">
+      <div class="cat-list">
+        <span class="cat-pill citi">⛽ Gas Stations</span>
+        <span class="cat-pill citi">🏠 Home Improvement Stores</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="amount-section">
+        <div class="amount-label">Amount Spent</div>
+        <div class="amount-row">
+          <div class="amount-input-wrap">
+            <input type="number" class="amount-input" id="amt-citi" placeholder="0.00" min="0" max="6000" step="0.01" oninput="updateProgress('citi', 6000); markUnsaved(this)" />
+          </div>
+          <span style="font-size:0.72rem;color:var(--text-muted);white-space:nowrap;">/ $6,000</span>
+        </div>
+        <div class="spend-progress">
+          <div class="progress-track"><div class="progress-fill" id="prog-citi" style="width:0%"></div></div>
+          <div class="progress-label" id="prog-citi-label">$0 of $6,000 (annual)</div>
+        </div>
+      </div>
+      <div class="cap-note-row">
+        <span class="cap-note-text" id="capnote-citi">Enroll at citi.com · $6,000 annual limit across all quarters</span>
+        <div class="activated-check-row" id="checkrow-citi">
+          <input type="checkbox" id="chk-citi" onchange="onActivate('citi'); markUnsaved(this)" />
+          <label for="chk-citi">Activated</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Discover IT -->
+  <div class="cashback-card">
+    <div class="card-header card-header-disc">
+      <div class="card-logo-wrap"><img class="card-logo" src="https://logo.clearbit.com/discover.com" onerror="this.style.display='none'" alt="Discover"></div>
+      <div>
+        <div class="card-header-name">Discover IT</div>
+        <div class="card-header-sub">5% up to $1,500 · Must activate</div>
+      </div>
+      <span class="activated-badge" id="badge-disc">✅ Activated</span>
+    </div>
+    <div class="card-body">
+      <div class="cat-list">
+        <span class="cat-pill disc">⛽ Gas Stations &amp; EV Charging</span>
+        <span class="cat-pill disc">🚗 Transportation &amp; Flights</span>
+        <span class="cat-pill disc">💊 Drug Stores</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="amount-section">
+        <div class="amount-label">Amount Spent</div>
+        <div class="amount-row">
+          <div class="amount-input-wrap">
+            <input type="number" class="amount-input" id="amt-disc" placeholder="0.00" min="0" max="1500" step="0.01" oninput="updateProgress('disc', 1500); markUnsaved(this)" />
+          </div>
+          <span style="font-size:0.72rem;color:var(--text-muted);white-space:nowrap;">/ $1,500</span>
+        </div>
+        <div class="spend-progress">
+          <div class="progress-track"><div class="progress-fill" id="prog-disc" style="width:0%"></div></div>
+          <div class="progress-label" id="prog-disc-label">$0 of $1,500</div>
+        </div>
+      </div>
+      <div class="cap-note-row">
+        <span class="cap-note-text" id="capnote-disc">Activate at discover.com · Reverts to 1% after $1,500</span>
+        <div class="activated-check-row" id="checkrow-disc">
+          <input type="checkbox" id="chk-disc" onchange="onActivate('disc'); markUnsaved(this)" />
+          <label for="chk-disc">Activated</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- US Bank Cash+ -->
+  <div class="cashback-card">
+    <div class="card-header card-header-usbank">
+      <div class="card-logo-wrap"><img class="card-logo" src="https://logo.clearbit.com/usbank.com" onerror="this.style.display='none'" alt="US Bank"></div>
+      <div>
+        <div class="card-header-name">US Bank Cash+</div>
+        <div class="card-header-sub">5% up to $2,000 combined · You choose</div>
+      </div>
+      <span class="activated-badge" id="badge-usb">✅ Set</span>
+    </div>
+    <div class="card-body">
+      <div class="usb-picks">
+        <div class="usb-pick-group">
+          <div class="usb-pick-label five-pct-label">5% — Pick 1</div>
+          <select class="usb-select five-pct" id="q3-5a" onchange="markUnsaved(this)">
+            <option value="">— Select category —</option>
+            <option>TV, Internet &amp; Streaming</option>
+            <option>Home Utilities</option>
+            <option>Cell Phone Providers</option>
+            <option>Department Stores</option>
+            <option>Electronics Stores</option>
+            <option>Sporting Goods Stores</option>
+            <option>Movie Theaters</option>
+            <option>Gyms / Fitness Centers</option>
+            <option>Furniture Stores</option>
+            <option>Ground Transportation</option>
+            <option>Select Clothing Stores</option>
+            <option>Fast Food</option>
+          </select>
+        </div>
+        <div class="usb-pick-group">
+          <div class="usb-pick-label five-pct-label">5% — Pick 2</div>
+          <select class="usb-select five-pct" id="q3-5b" onchange="markUnsaved(this)">
+            <option value="">— Select category —</option>
+            <option>TV, Internet &amp; Streaming</option>
+            <option>Home Utilities</option>
+            <option>Cell Phone Providers</option>
+            <option>Department Stores</option>
+            <option>Electronics Stores</option>
+            <option>Sporting Goods Stores</option>
+            <option>Movie Theaters</option>
+            <option>Gyms / Fitness Centers</option>
+            <option>Furniture Stores</option>
+            <option>Ground Transportation</option>
+            <option>Select Clothing Stores</option>
+            <option>Fast Food</option>
+          </select>
+        </div>
+        <div class="usb-pick-group">
+          <div class="usb-pick-label two-pct-label">2% Everyday</div>
+          <select class="usb-select two-pct" id="q3-2" onchange="markUnsaved(this)">
+            <option value="">— Select category —</option>
+            <option>Gas Stations &amp; EV Charging</option>
+            <option>Grocery Stores</option>
+            <option>Restaurants</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="amount-section">
+        <div class="amount-label">Amount Spent (5% categories)</div>
+        <div class="amount-row">
+          <div class="amount-input-wrap">
+            <input type="number" class="amount-input" id="amt-usb" placeholder="0.00" min="0" max="2000" step="0.01" oninput="updateProgress('usb', 2000); markUnsaved(this)" />
+          </div>
+          <span style="font-size:0.72rem;color:var(--text-muted);white-space:nowrap;">/ $2,000</span>
+        </div>
+        <div class="spend-progress">
+          <div class="progress-track"><div class="progress-fill" id="prog-usb" style="width:0%"></div></div>
+          <div class="progress-label" id="prog-usb-label">$0 of $2,000</div>
+        </div>
+      </div>
+      <div class="cap-note-row">
+        <span class="cap-note-text" id="capnote-usb">No activation needed · Update picks quarterly at usbank.com · +5% on Rewards Center travel</span>
+        <div class="activated-check-row" id="checkrow-usb">
+          <input type="checkbox" id="chk-usb" onchange="onActivate('usb'); markUnsaved(this)" />
+          <label for="chk-usb">Activated</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /card-grid -->
+
+
+<!-- ══ MONTHLY CATEGORIES — JUNE 2026 ═══════════════════════ -->
+<div class="section-label">
+  <h2>Monthly Categories &nbsp;·&nbsp; June 2026</h2>
+  <span class="quarter-chip monthly">▶ Current Month</span>
+  <span class="section-divider"></span>
+</div>
+
+<div class="card-grid-2col">
+
+  <!-- PayPal (Varun) -->
+  <div class="cashback-card">
+    <div class="card-header card-header-paypal">
+      <div class="card-logo-wrap"><img class="card-logo" src="https://logo.clearbit.com/paypal.com" onerror="this.style.display='none'" alt="PayPal"></div>
+      <div>
+        <div class="card-header-name">PayPal (Varun)</div>
+        <div class="card-header-sub">5% on 1 chosen category · $1,000/month cap</div>
+      </div>
+      <span class="activated-badge" id="badge-paypal-varun">✅ Set</span>
+    </div>
+    <div class="card-body">
+      <div class="usb-pick-group">
+        <div class="usb-pick-label" style="color:var(--paypal-color);font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">5% Category — June 2026</div>
+        <input type="text" class="paypal-cat-input" id="paypal-varun-cat"
+               list="paypal-categories" placeholder="Choose or type a category…"
+               oninput="markUnsaved(this)" autocomplete="off" />
+        <datalist id="paypal-categories">
+          <option value="Grocery Stores">
+          <option value="Restaurants">
+          <option value="Gas/Fuel Stations">
+          <option value="Clothing &amp; Apparel">
+          <option value="Rideshare &amp; Public Transit">
+          <option value="Health &amp; Beauty">
+        </datalist>
+      </div>
+      <div class="card-divider"></div>
+      <div class="amount-section">
+        <div class="amount-label">Amount Spent</div>
+        <div class="amount-row">
+          <div class="amount-input-wrap">
+            <input type="number" class="amount-input" id="amt-paypal-varun"
+                   placeholder="0.00" min="0" max="1000" step="0.01"
+                   oninput="updateProgress('paypal-varun', 1000); markUnsaved(this)" />
+          </div>
+          <span style="font-size:0.72rem;color:var(--text-muted);white-space:nowrap;">/ $1,000</span>
+        </div>
+        <div class="spend-progress">
+          <div class="progress-track"><div class="progress-fill" id="prog-paypal-varun" style="width:0%"></div></div>
+          <div class="progress-label" id="prog-paypal-varun-label">$0 of $1,000</div>
+        </div>
+      </div>
+      <div class="cap-note-row">
+        <span class="cap-note-text" id="capnote-paypal-varun">Select category in PayPal app · Resets monthly · Cap: $1,000/month</span>
+        <div class="activated-check-row" id="checkrow-paypal-varun">
+          <input type="checkbox" id="chk-paypal-varun" onchange="onActivate('paypal-varun'); markUnsaved(this)" />
+          <label for="chk-paypal-varun">Category Selected</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PayPal (Aiswarya) -->
+  <div class="cashback-card">
+    <div class="card-header card-header-paypal">
+      <div class="card-logo-wrap"><img class="card-logo" src="https://logo.clearbit.com/paypal.com" onerror="this.style.display='none'" alt="PayPal"></div>
+      <div>
+        <div class="card-header-name">PayPal (Aiswarya)</div>
+        <div class="card-header-sub">5% on 1 chosen category · $1,000/month cap</div>
+      </div>
+      <span class="activated-badge" id="badge-paypal-aiswarya">✅ Set</span>
+    </div>
+    <div class="card-body">
+      <div class="usb-pick-group">
+        <div class="usb-pick-label" style="color:var(--paypal-color);font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">5% Category — June 2026</div>
+        <input type="text" class="paypal-cat-input" id="paypal-aiswarya-cat"
+               list="paypal-categories" placeholder="Choose or type a category…"
+               oninput="markUnsaved(this)" autocomplete="off" />
+      </div>
+      <div class="card-divider"></div>
+      <div class="amount-section">
+        <div class="amount-label">Amount Spent</div>
+        <div class="amount-row">
+          <div class="amount-input-wrap">
+            <input type="number" class="amount-input" id="amt-paypal-aiswarya"
+                   placeholder="0.00" min="0" max="1000" step="0.01"
+                   oninput="updateProgress('paypal-aiswarya', 1000); markUnsaved(this)" />
+          </div>
+          <span style="font-size:0.72rem;color:var(--text-muted);white-space:nowrap;">/ $1,000</span>
+        </div>
+        <div class="spend-progress">
+          <div class="progress-track"><div class="progress-fill" id="prog-paypal-aiswarya" style="width:0%"></div></div>
+          <div class="progress-label" id="prog-paypal-aiswarya-label">$0 of $1,000</div>
+        </div>
+      </div>
+      <div class="cap-note-row">
+        <span class="cap-note-text" id="capnote-paypal-aiswarya">Select category in PayPal app · Resets monthly · Cap: $1,000/month</span>
+        <div class="activated-check-row" id="checkrow-paypal-aiswarya">
+          <input type="checkbox" id="chk-paypal-aiswarya" onchange="onActivate('paypal-aiswarya'); markUnsaved(this)" />
+          <label for="chk-paypal-aiswarya">Category Selected</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bilt Obsidian -->
+  <div class="cashback-card">
+    <div class="card-header card-header-bilt">
+      <div class="card-logo-wrap"><img class="card-logo" src="https://logo.clearbit.com/biltrewards.com" onerror="this.style.display='none'" alt="Bilt"></div>
+      <div>
+        <div class="card-header-name">Bilt Obsidian</div>
+        <div class="card-header-sub">3x Dining · 2x Travel · 1x Rent (no fee)</div>
+      </div>
+      <span class="activated-badge" id="badge-bilt">✅ Set</span>
+    </div>
+    <div class="card-body">
+      <div class="usb-pick-group">
+        <div class="usb-pick-label" style="color:var(--bilt-color);font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Focus Category — June 2026</div>
+        <input type="text" class="paypal-cat-input" id="bilt-cat"
+               list="bilt-categories" placeholder="Choose or type a category…"
+               oninput="markUnsaved(this)" autocomplete="off"
+               style="border-color:var(--bilt-mid);" />
+        <datalist id="bilt-categories">
+          <option value="Restaurants">
+          <option value="Travel">
+          <option value="Rent">
+          <option value="Grocery Stores">
+          <option value="Gas/Fuel Stations">
+          <option value="Other Purchases">
+        </datalist>
+      </div>
+      <div class="card-divider"></div>
+      <div class="amount-section">
+        <div class="amount-label">Amount Spent</div>
+        <div class="amount-row">
+          <div class="amount-input-wrap">
+            <input type="number" class="amount-input" id="amt-bilt"
+                   placeholder="0.00" min="0" step="0.01"
+                   oninput="updateProgress('bilt', 2000); markUnsaved(this)" />
+          </div>
+          <span style="font-size:0.72rem;color:var(--text-muted);white-space:nowrap;">/ $2,000 goal</span>
+        </div>
+        <div class="spend-progress">
+          <div class="progress-track"><div class="progress-fill" id="prog-bilt" style="width:0%"></div></div>
+          <div class="progress-label" id="prog-bilt-label">$0 of $2,000</div>
+        </div>
+      </div>
+      <div class="cap-note-row">
+        <span class="cap-note-text" id="capnote-bilt">No spending cap · Earn 3x points on Restaurants · Transfer to 15+ airline &amp; hotel partners</span>
+        <div class="activated-check-row" id="checkrow-bilt">
+          <input type="checkbox" id="chk-bilt" onchange="onActivate('bilt'); markUnsaved(this)" />
+          <label for="chk-bilt">Category Selected</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /monthly card-grid-2col -->
+
+
+<footer>
+  Last updated June 2026 · Always verify categories with your card issuer before spending
+</footer>
+
+<!-- ══ SCRIPT ═════════════════════════════════════════════════ -->
+<script>
+  const STORAGE_KEY = 'cashback_tracker_v3';
+  const ALL_CARDS   = ['chase', 'citi', 'disc', 'usb'];
+  const ALL_PAYPAL  = ['paypal-varun', 'paypal-aiswarya', 'bilt'];
+  const STATE_KEYS  = ['q3-5a', 'q3-5b', 'q3-2',
+                       'amt-chase', 'amt-citi', 'amt-disc', 'amt-usb',
+                       'chk-chase', 'chk-citi', 'chk-disc', 'chk-usb',
+                       'paypal-varun-cat', 'paypal-aiswarya-cat', 'bilt-cat',
+                       'amt-paypal-varun', 'amt-paypal-aiswarya', 'amt-bilt',
+                       'chk-paypal-varun', 'chk-paypal-aiswarya', 'chk-bilt'];
+
+  const CAPS      = { 'amt-chase': 1500, 'amt-citi': 6000, 'amt-disc': 1500, 'amt-usb': 2000,
+                      'amt-paypal-varun': 1000, 'amt-paypal-aiswarya': 1000, 'amt-bilt': 2000 };
+  const CAP_LABELS = { 'amt-citi': 'annual', 'amt-bilt': 'goal' };
+
+  const CAP_TEXTS = {
+    chase:            ['Activate at chase.com · Reverts to 1% after $1,500',
+                       '✅ Activated at chase.com · Reverts to 1% after $1,500'],
+    citi:             ['Enroll at citi.com · $6,000 annual limit across all quarters',
+                       '✅ Activated at citi.com · $6,000 annual limit across all quarters'],
+    disc:             ['Activate at discover.com · Reverts to 1% after $1,500',
+                       '✅ Activated at discover.com · Reverts to 1% after $1,500'],
+    usb:              ['No activation needed · Update picks quarterly at usbank.com · +5% on Rewards Center travel',
+                       '✅ Categories set at usbank.com · +5% on Rewards Center travel'],
+    'paypal-varun':   ['Select category in PayPal app · Resets monthly · Cap: $1,000/month',
+                       '✅ Category selected in PayPal app · Cap: $1,000/month'],
+    'paypal-aiswarya':['Select category in PayPal app · Resets monthly · Cap: $1,000/month',
+                       '✅ Category selected in PayPal app · Cap: $1,000/month'],
+    bilt:             ['No spending cap · Earn 3x points on Restaurants · Transfer to 15+ airline & hotel partners',
+                       '✅ Category noted · No spending cap · 3x on Restaurants'],
+  };
+
+  // ── Collect all current field values into a plain object ───
+  function collectState() {
+    const state = {};
+    STATE_KEYS.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      state[id] = (el.type === 'checkbox') ? el.checked : el.value;
+    });
+    return state;
+  }
+
+  // ── Apply a state object to all fields (silently, no unsaved marks) ─
+  function applyState(state) {
+    STATE_KEYS.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el || state[id] === undefined) return;
+      if (el.type === 'checkbox') {
+        el.checked = state[id];
+      } else {
+        el.value = state[id];
+      }
+    });
+
+    // Rebuild checkbox visuals for quarterly cards
+    ALL_CARDS.forEach(card => {
+      const chk     = document.getElementById('chk-' + card);
+      const noteEl  = document.getElementById('capnote-' + card);
+      const rowEl   = document.getElementById('checkrow-' + card);
+      const badgeEl = document.getElementById('badge-' + card);
+      if (!chk) return;
+      const checked = chk.checked;
+      if (noteEl)  { noteEl.textContent = CAP_TEXTS[card][checked ? 1 : 0]; noteEl.classList.toggle('is-activated', checked); }
+      if (rowEl)   rowEl.classList.toggle('checked', checked);
+      if (badgeEl) badgeEl.classList.toggle('visible', checked);
+    });
+
+    // Rebuild checkbox visuals for PayPal cards
+    ALL_PAYPAL.forEach(card => {
+      const chk     = document.getElementById('chk-' + card);
+      const noteEl  = document.getElementById('capnote-' + card);
+      const rowEl   = document.getElementById('checkrow-' + card);
+      const badgeEl = document.getElementById('badge-' + card);
+      if (!chk) return;
+      const checked = chk.checked;
+      if (noteEl)  { noteEl.textContent = CAP_TEXTS[card][checked ? 1 : 0]; noteEl.classList.toggle('is-activated', checked); }
+      if (rowEl)   rowEl.classList.toggle('checked', checked);
+      if (badgeEl) badgeEl.classList.toggle('visible', checked);
+    });
+
+    // Rebuild progress bars
+    ALL_CARDS.forEach(card => updateProgress(card, CAPS['amt-' + card]));
+    ALL_PAYPAL.forEach(card => updateProgress(card, CAPS['amt-' + card]));
+    updateBanner();
+  }
+
+  // ── Checkbox handler (called on user interaction) ──────────
+  function onActivate(card) {
+    const chk     = document.getElementById('chk-' + card);
+    const noteEl  = document.getElementById('capnote-' + card);
+    const rowEl   = document.getElementById('checkrow-' + card);
+    const badgeEl = document.getElementById('badge-' + card);
+    const checked = chk.checked;
+    noteEl.textContent = CAP_TEXTS[card][checked ? 1 : 0];
+    noteEl.classList.toggle('is-activated', checked);
+    rowEl.classList.toggle('checked', checked);
+    badgeEl.classList.toggle('visible', checked);
+    updateBanner();
+  }
+
+  // ── Banner update ──────────────────────────────────────────
+  function updateBanner() {
+    const names   = { chase: 'Chase', citi: 'Citi', disc: 'Discover', usb: 'US Bank' };
+    const states  = ALL_CARDS.map(c => ({ card: c, checked: document.getElementById('chk-' + c).checked }));
+    const allDone = states.every(s => s.checked);
+    const banner  = document.getElementById('reminderBanner');
+    const icon    = document.querySelector('.reminder-icon-el');
+
+    if (allDone) {
+      banner.classList.add('all-done');
+      icon.textContent = '✅';
+      document.getElementById('bannerTitle').textContent  = 'All Q3 2026 categories are activated — you\'re all set!';
+      document.getElementById('bannerDetail').textContent = 'Maximum cashback is unlocked across all four cards. Deadline: Sep 14, 2026.';
+    } else {
+      banner.classList.remove('all-done');
+      icon.textContent = '⚡';
+      const done    = states.filter(s =>  s.checked).map(s => '✅ ' + names[s.card]);
+      const pending = states.filter(s => !s.checked).map(s => '⏳ ' + names[s.card]);
+      document.getElementById('bannerTitle').textContent  = 'Q3 2026 is active — remember to activate your categories!';
+      document.getElementById('bannerDetail').textContent = [...done, ...pending].join(' · ') + ' · Deadline: Sep 14, 2026.';
+    }
+  }
+
+  // ── Copy link with encoded settings ───────────────────────
+  function copyLink() {
+    const state   = collectState();
+    const json    = JSON.stringify(state);
+    const encoded = btoa(unescape(encodeURIComponent(json)));   // handles UTF-8 safely
+    const url     = window.location.origin + window.location.pathname + '#s=' + encoded;
+
+    const btn = document.getElementById('copyLinkBtn');
+
+    const finish = (ok) => {
+      if (ok) {
+        btn.innerHTML = '✅ Link Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.innerHTML = '🔗 Copy Link with My Settings'; btn.classList.remove('copied'); }, 2500);
+      } else {
+        // Show the URL in a prompt so user can copy manually
+        window.prompt('Copy this link:', url);
+      }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => finish(true)).catch(() => finish(false));
+    } else {
+      // Legacy fallback
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        finish(true);
+      } catch(e) { finish(false); }
+    }
+  }
+
+  // ── Save to localStorage ───────────────────────────────────
+  function saveAll() {
+    const state = collectState();
+    const now   = new Date().toLocaleString('en-US', {
+      month: 'short', day: 'numeric', year: 'numeric',
+      hour: 'numeric', minute: '2-digit', hour12: true
+    });
+    state._savedAt = now;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      clearUnsaved();
+      showSavedAt(now, true);
+    } catch(e) {
+      alert('Save failed — your browser may have local storage disabled or in private mode.');
+    }
+  }
+
+  // ── Load on page open ──────────────────────────────────────
+  function loadAll() {
+    let state = null;
+    let fromLink = false;
+
+    // 1. Check URL hash for a shared link (takes priority)
+    if (window.location.hash.startsWith('#s=')) {
+      try {
+        const encoded = window.location.hash.slice(3);
+        state    = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+        fromLink = true;
+        // Persist to localStorage so next visit (without hash) still works
+        const toSave = Object.assign({}, state, { _savedAt: 'Loaded from shared link' });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+        // Clean the hash from the address bar (no page reload)
+        history.replaceState(null, '', window.location.pathname);
+      } catch(e) { console.warn('URL decode failed:', e); }
+    }
+
+    // 2. Fall back to localStorage
+    if (!state) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = JSON.parse(raw);
+      } catch(e) { console.warn('localStorage load failed:', e); }
+    }
+
+    if (state) {
+      applyState(state);
+      if (fromLink) {
+        document.getElementById('linkLoadedBanner').classList.add('visible');
+        setTimeout(() => document.getElementById('linkLoadedBanner').classList.remove('visible'), 5000);
+      } else if (state._savedAt) {
+        showSavedAt(state._savedAt, false);
+      }
+    } else {
+      updateBanner();
+    }
+
+    // Apply monthly card defaults if no saved value exists (first visit or old save)
+    const pvEl = document.getElementById('paypal-varun-cat');
+    const paEl = document.getElementById('paypal-aiswarya-cat');
+    const bEl  = document.getElementById('bilt-cat');
+    if (pvEl && !pvEl.value) pvEl.value = 'Grocery Stores';
+    if (paEl && !paEl.value) paEl.value = 'Restaurants';
+    if (bEl  && !bEl.value)  bEl.value  = 'Restaurants';
+  }
+
+  // ── Progress bars ──────────────────────────────────────────
+  function updateProgress(card, cap) {
+    const amtEl = document.getElementById('amt-' + card);
+    const barEl = document.getElementById('prog-' + card);
+    const lblEl = document.getElementById('prog-' + card + '-label');
+    if (!amtEl || !barEl || !lblEl) return;
+    const val    = parseFloat(amtEl.value) || 0;
+    const pct    = Math.min((val / cap) * 100, 100);
+    const suffix = CAP_LABELS['amt-' + card] ? ' (' + CAP_LABELS['amt-' + card] + ')' : '';
+    barEl.style.width = pct + '%';
+    barEl.className   = 'progress-fill' + (pct >= 90 ? ' high' : pct >= 60 ? ' mid' : '');
+    lblEl.textContent = '$' + val.toLocaleString('en-US', {minimumFractionDigits: 0, maximumFractionDigits: 2})
+                      + ' of $' + cap.toLocaleString('en-US') + suffix;
+  }
+
+  // ── Unsaved state ──────────────────────────────────────────
+  function markUnsaved(el) {
+    if (el) el.classList.add('unsaved');
+    const btn = document.getElementById('saveBtn');
+    btn.classList.remove('saved');
+    btn.innerHTML = '💾 Save My Selections';
+  }
+
+  function clearUnsaved() {
+    document.querySelectorAll('.unsaved').forEach(el => el.classList.remove('unsaved'));
+  }
+
+  // ── Saved-at timestamp ─────────────────────────────────────
+  function showSavedAt(ts, animate) {
+    const el = document.getElementById('savedAt');
+    el.textContent = '✅ Last saved: ' + ts;
+    el.classList.add('visible');
+    if (animate) {
+      const btn = document.getElementById('saveBtn');
+      btn.classList.add('saved');
+      btn.innerHTML = '✅ Saved!';
+      setTimeout(() => { btn.classList.remove('saved'); btn.innerHTML = '💾 Save My Selections'; }, 2200);
+    }
+  }
+
+  // ══ CASHBACK PORTAL SEARCH ════════════════════════════════
+
+  const PORTALS = [
+    { name: 'BeFrugal',            domain: 'befrugal.com',           color: '#e84f23',
+      url: r => `https://www.befrugal.com/cashback-shopping/?q=${encodeURIComponent(r)}` },
+    { name: 'TopCashback',         domain: 'topcashback.com',         color: '#009b6a',
+      url: r => `https://www.topcashback.com/search/?q=${encodeURIComponent(r)}` },
+    { name: 'Rakuten',             domain: 'rakuten.com',             color: '#bf0000',
+      url: r => `https://www.rakuten.com/search/${encodeURIComponent(r)}` },
+    { name: 'RetailMeNot',         domain: 'retailmenot.com',         color: '#df2121',
+      url: r => `https://www.retailmenot.com/cashback/?q=${encodeURIComponent(r)}` },
+    { name: 'Capital One Shopping',domain: 'capitaloneshopping.com',  color: '#004977',
+      url: r => `https://capitaloneshopping.com/s/search?q=${encodeURIComponent(r)}` },
+  ];
+
+  let _currentRetailer = '';
+
+  // ── Curated cashback rates database (approximate; rates change frequently) ──
+  // Keys: lowercase retailer name / brand. Values: { bf, tc, rak, rmn, cap } = BeFrugal, TopCashback, Rakuten, RetailMeNot, CapitalOne
+  const PORTAL_RATES = {
+    'amazon':           { bf:'3.0%',  tc:'4.5%',  rak:'3.0%',  rmn:'2.0%',  cap:'3.5%' },
+    'amazon fresh':     { bf:'3.0%',  tc:'4.5%',  rak:'3.0%',  rmn:null,    cap:'3.5%' },
+    'target':           { bf:'2.0%',  tc:'2.5%',  rak:'1.0%',  rmn:'1.0%',  cap:'2.0%' },
+    'walmart':          { bf:'1.0%',  tc:'1.0%',  rak:null,     rmn:null,    cap:'1.5%' },
+    'best buy':         { bf:'3.0%',  tc:'4.0%',  rak:'2.0%',  rmn:'1.0%',  cap:'2.0%' },
+    'ebay':             { bf:'1.0%',  tc:'2.0%',  rak:'1.0%',  rmn:'1.0%',  cap:'1.0%' },
+    'etsy':             { bf:'3.0%',  tc:'5.0%',  rak:'3.0%',  rmn:'3.0%',  cap:'4.0%' },
+    'nike':             { bf:'5.0%',  tc:'6.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'adidas':           { bf:'6.0%',  tc:'8.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'under armour':     { bf:'6.0%',  tc:'9.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'new balance':      { bf:'5.0%',  tc:'7.0%',  rak:'4.0%',  rmn:'4.0%',  cap:'5.0%' },
+    'puma':             { bf:'6.0%',  tc:'10.0%', rak:'6.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'reebok':           { bf:'5.0%',  tc:'8.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'5.0%' },
+    'gap':              { bf:'6.0%',  tc:'9.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'old navy':         { bf:'6.0%',  tc:'9.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'banana republic':  { bf:'6.0%',  tc:'9.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'athleta':          { bf:'6.0%',  tc:'9.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'macy\'s':          { bf:'4.0%',  tc:'6.0%',  rak:'4.0%',  rmn:'4.0%',  cap:'5.0%' },
+    'macys':            { bf:'4.0%',  tc:'6.0%',  rak:'4.0%',  rmn:'4.0%',  cap:'5.0%' },
+    'nordstrom':        { bf:'4.0%',  tc:'5.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'4.0%' },
+    'nordstrom rack':   { bf:'4.0%',  tc:'5.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'4.0%' },
+    'kohl\'s':          { bf:'4.0%',  tc:'5.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'kohls':            { bf:'4.0%',  tc:'5.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'jcpenney':         { bf:'5.0%',  tc:'8.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'neiman marcus':    { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:'3.0%',  cap:'4.0%' },
+    'saks':             { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:'3.0%',  cap:'4.0%' },
+    'bloomingdales':    { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:'3.0%',  cap:'4.0%' },
+    'h&m':              { bf:'5.0%',  tc:'8.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'zara':             { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'uniqlo':           { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'levi\'s':          { bf:'5.0%',  tc:'8.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'levis':            { bf:'5.0%',  tc:'8.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'ulta':             { bf:'5.0%',  tc:'6.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'ulta beauty':      { bf:'5.0%',  tc:'6.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'sephora':          { bf:'4.0%',  tc:'5.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'home depot':       { bf:'2.0%',  tc:'2.0%',  rak:'1.0%',  rmn:'1.0%',  cap:'2.0%' },
+    'lowe\'s':          { bf:'2.0%',  tc:'2.0%',  rak:'1.0%',  rmn:'1.0%',  cap:'2.0%' },
+    'lowes':            { bf:'2.0%',  tc:'2.0%',  rak:'1.0%',  rmn:'1.0%',  cap:'2.0%' },
+    'wayfair':          { bf:'5.0%',  tc:'7.0%',  rak:'4.0%',  rmn:'4.0%',  cap:'5.0%' },
+    'overstock':        { bf:'4.0%',  tc:'5.0%',  rak:'3.0%',  rmn:'3.0%',  cap:'4.0%' },
+    'pottery barn':     { bf:'4.0%',  tc:'5.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'williams sonoma':  { bf:'4.0%',  tc:'5.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'williams-sonoma':  { bf:'4.0%',  tc:'5.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'crate & barrel':   { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:'3.0%',  cap:'4.0%' },
+    'crate and barrel': { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:'3.0%',  cap:'4.0%' },
+    'ikea':             { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'chewy':            { bf:'4.0%',  tc:'6.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'petco':            { bf:'3.0%',  tc:'4.0%',  rak:'2.0%',  rmn:'2.0%',  cap:'3.0%' },
+    'petsmart':         { bf:'3.0%',  tc:'4.0%',  rak:'2.0%',  rmn:'2.0%',  cap:'3.0%' },
+    'apple':            { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'microsoft':        { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:'2.0%',  cap:'3.0%' },
+    'dell':             { bf:'4.0%',  tc:'5.0%',  rak:'3.0%',  rmn:'2.0%',  cap:'4.0%' },
+    'hp':               { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:'2.0%',  cap:'3.0%' },
+    'newegg':           { bf:'2.0%',  tc:'3.0%',  rak:'2.0%',  rmn:'1.0%',  cap:'2.0%' },
+    'expedia':          { bf:'4.0%',  tc:'5.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'hotels.com':       { bf:'5.0%',  tc:'7.0%',  rak:'5.0%',  rmn:'4.0%',  cap:'6.0%' },
+    'booking.com':      { bf:'4.0%',  tc:'6.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'priceline':        { bf:'4.0%',  tc:'5.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'travelocity':      { bf:'4.0%',  tc:'5.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'airbnb':           { bf:'2.0%',  tc:'2.0%',  rak:'2.0%',  rmn:null,    cap:'2.0%' },
+    'marriott':         { bf:'3.0%',  tc:'3.0%',  rak:'2.5%',  rmn:null,    cap:'3.0%' },
+    'hilton':           { bf:'3.0%',  tc:'3.5%',  rak:'2.0%',  rmn:null,    cap:'3.0%' },
+    'hyatt':            { bf:'3.0%',  tc:'3.5%',  rak:'2.0%',  rmn:null,    cap:'3.0%' },
+    'ihg':              { bf:'3.0%',  tc:'3.5%',  rak:'2.0%',  rmn:null,    cap:'3.0%' },
+    'dick\'s sporting': { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:'2.0%',  cap:'4.0%' },
+    'dicks':            { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:'2.0%',  cap:'4.0%' },
+    'rei':              { bf:'2.0%',  tc:'3.0%',  rak:'2.0%',  rmn:'2.0%',  cap:'3.0%' },
+    'crocs':            { bf:'8.0%',  tc:'12.0%', rak:'8.0%',  rmn:'6.0%',  cap:'8.0%' },
+    'shutterfly':       { bf:'8.0%',  tc:'13.0%', rak:'9.0%',  rmn:'6.0%',  cap:'8.0%' },
+    'snapfish':         { bf:'8.0%',  tc:'13.0%', rak:'8.0%',  rmn:'6.0%',  cap:'8.0%' },
+    'walgreens':        { bf:'2.0%',  tc:'2.0%',  rak:'1.0%',  rmn:'1.0%',  cap:'2.0%' },
+    'cvs':              { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'rite aid':         { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'doordash':         { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'grubhub':          { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'instacart':        { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'kroger':           { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'whole foods':      { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'trader joe':       { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'costco':           { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'sam\'s club':      { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'sam s club':       { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'mcdonald':         { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'starbucks':        { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'subway':           { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'hellofresh':       { bf:'$20',   tc:'$25',    rak:'$20',    rmn:'$15',   cap:'$15'  },
+    'hello fresh':      { bf:'$20',   tc:'$25',    rak:'$20',    rmn:'$15',   cap:'$15'  },
+    'blue apron':       { bf:'$20',   tc:'$25',    rak:'$20',    rmn:'$15',   cap:'$15'  },
+    'samsung':          { bf:'3.0%',  tc:'5.0%',  rak:'3.0%',  rmn:'2.0%',  cap:'3.0%' },
+    'lenovo':           { bf:'4.0%',  tc:'6.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'the north face':   { bf:'5.0%',  tc:'7.0%',  rak:'5.0%',  rmn:'4.0%',  cap:'5.0%' },
+    'north face':       { bf:'5.0%',  tc:'7.0%',  rak:'5.0%',  rmn:'4.0%',  cap:'5.0%' },
+    'patagonia':        { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'columbia':         { bf:'5.0%',  tc:'7.0%',  rak:'5.0%',  rmn:'4.0%',  cap:'5.0%' },
+    'lululemon':        { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'michael kors':     { bf:'5.0%',  tc:'8.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'coach':            { bf:'5.0%',  tc:'8.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'kate spade':       { bf:'5.0%',  tc:'8.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'tory burch':       { bf:'4.0%',  tc:'6.0%',  rak:'4.0%',  rmn:'4.0%',  cap:'5.0%' },
+    'ray-ban':          { bf:'5.0%',  tc:'8.0%',  rak:'5.0%',  rmn:'4.0%',  cap:'5.0%' },
+    'warby parker':     { bf:'2.0%',  tc:'3.0%',  rak:'2.0%',  rmn:null,    cap:'2.0%' },
+    'zappos':           { bf:'4.0%',  tc:'6.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'shoebuy':          { bf:'5.0%',  tc:'8.0%',  rak:'5.0%',  rmn:'4.0%',  cap:'5.0%' },
+    'dsw':              { bf:'4.0%',  tc:'5.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'4.0%' },
+    'finish line':      { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:'2.0%',  cap:'3.0%' },
+    'foot locker':      { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:'2.0%',  cap:'3.0%' },
+    'groupon':          { bf:'3.0%',  tc:'5.0%',  rak:'3.0%',  rmn:'3.0%',  cap:'3.0%' },
+    'living social':    { bf:'3.0%',  tc:'5.0%',  rak:'3.0%',  rmn:'3.0%',  cap:'3.0%' },
+    'booking':          { bf:'4.0%',  tc:'6.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'5.0%' },
+    'vrbo':             { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:null,    cap:'3.0%' },
+    'enterprise':       { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:null,    cap:'3.0%' },
+    'hertz':            { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:null,    cap:'3.0%' },
+    'avis':             { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:null,    cap:'3.0%' },
+    'national':         { bf:'3.0%',  tc:'4.0%',  rak:'3.0%',  rmn:null,    cap:'3.0%' },
+    'express':          { bf:'6.0%',  tc:'9.0%',  rak:'6.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'j.crew':           { bf:'5.0%',  tc:'8.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'jcrew':            { bf:'5.0%',  tc:'8.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'anthropologie':    { bf:'5.0%',  tc:'7.0%',  rak:'5.0%',  rmn:'4.0%',  cap:'5.0%' },
+    'urban outfitters': { bf:'5.0%',  tc:'7.0%',  rak:'5.0%',  rmn:'4.0%',  cap:'5.0%' },
+    'free people':      { bf:'5.0%',  tc:'8.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'asos':             { bf:'4.0%',  tc:'6.0%',  rak:'4.0%',  rmn:'4.0%',  cap:'5.0%' },
+    'shein':            { bf:'4.0%',  tc:'5.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'4.0%' },
+    'calvin klein':     { bf:'6.0%',  tc:'9.0%',  rak:'6.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'tommy hilfiger':   { bf:'6.0%',  tc:'9.0%',  rak:'6.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'ralph lauren':     { bf:'5.0%',  tc:'7.0%',  rak:'5.0%',  rmn:'5.0%',  cap:'5.0%' },
+    'lacoste':          { bf:'6.0%',  tc:'9.0%',  rak:'6.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'bed bath beyond':  { bf:'4.0%',  tc:'5.0%',  rak:'4.0%',  rmn:'3.0%',  cap:'4.0%' },
+    'kirkland':         { bf:null,    tc:null,     rak:null,     rmn:null,    cap:null   },
+    'hp':               { bf:'3.0%',  tc:'5.0%',  rak:'3.0%',  rmn:'2.0%',  cap:'3.0%' },
+    'staples':          { bf:'3.0%',  tc:'3.0%',  rak:'2.0%',  rmn:'1.0%',  cap:'2.0%' },
+    'office depot':     { bf:'3.0%',  tc:'3.0%',  rak:'2.0%',  rmn:'1.0%',  cap:'2.0%' },
+    'officemax':        { bf:'3.0%',  tc:'3.0%',  rak:'2.0%',  rmn:'1.0%',  cap:'2.0%' },
+    '1800flowers':      { bf:'8.0%',  tc:'12.0%', rak:'8.0%',  rmn:'6.0%',  cap:'8.0%' },
+    '1-800-flowers':    { bf:'8.0%',  tc:'12.0%', rak:'8.0%',  rmn:'6.0%',  cap:'8.0%' },
+    'ftd':              { bf:'6.0%',  tc:'10.0%', rak:'6.0%',  rmn:'5.0%',  cap:'6.0%' },
+    'proflowers':       { bf:'8.0%',  tc:'12.0%', rak:'8.0%',  rmn:'6.0%',  cap:'8.0%' },
+    'teleflora':        { bf:'7.0%',  tc:'11.0%', rak:'7.0%',  rmn:'5.0%',  cap:'7.0%' },
+  };
+
+  // Keys for each portal in PORTAL_RATES
+  const PORTAL_RATE_KEYS = ['bf', 'tc', 'rak', 'rmn', 'cap'];
+
+  // Look up rates for a retailer (fuzzy match)
+  function lookupRates(retailer) {
+    const q = retailer.toLowerCase().trim();
+    // Exact match first
+    if (PORTAL_RATES[q]) return PORTAL_RATES[q];
+    // Partial: a key contains the query or the query contains the key
+    const keys = Object.keys(PORTAL_RATES);
+    for (const k of keys) {
+      if (k.length > 2 && (q.includes(k) || k.includes(q))) return PORTAL_RATES[k];
+    }
+    return null;
+  }
+
+  function searchCashback() {
+    const retailer = document.getElementById('retailerInput').value.trim();
+    if (!retailer) { document.getElementById('retailerInput').focus(); return; }
+    _currentRetailer = retailer;
+
+    document.getElementById('retailerLabel').textContent = retailer;
+
+    const rates = lookupRates(retailer);
+    const rateKeys = PORTAL_RATE_KEYS; // bf, tc, rak, rmn, cap — matches PORTALS order
+
+    const tbody = document.getElementById('cashbackTableBody');
+    tbody.innerHTML = '';
+
+    // Build rows with rate info, then sort by parsed rate descending
+    const rows = PORTALS.map((p, i) => {
+      const rateStr = rates ? rates[rateKeys[i]] : null;
+      const rateNum = rateStr ? parseFloat(rateStr) : -1;
+      return { p, rateStr, rateNum, key: rateKeys[i] };
+    });
+    // Sort: highest rate first; unknown (null) at bottom
+    rows.sort((a, b) => b.rateNum - a.rateNum);
+
+    // Find the best rate value
+    const bestRate = rows[0].rateNum;
+
+    rows.forEach(({ p, rateStr, rateNum }) => {
+      const isBest = rateStr && rateNum === bestRate && rateNum > 0;
+      const badgeCls = !rateStr ? 'portal-rate-badge rate-none'
+                     : isBest   ? 'portal-rate-badge rate-best'
+                     : rateNum >= 5 ? 'portal-rate-badge'
+                     : 'portal-rate-badge rate-mid';
+      const badgeTxt = rateStr ? rateStr + (isBest ? ' ★' : '') : (rates ? '—' : 'Check site');
+      const tr = document.createElement('tr');
+      tr.style.cursor = 'pointer';
+      tr.onclick = () => window.open(p.url(retailer), '_blank', 'noopener');
+      tr.innerHTML =
+        `<td><div class="portal-cell">` +
+          `<img class="portal-logo-sm" src="https://logo.clearbit.com/${p.domain}" ` +
+               `onerror="this.style.display='none'" alt="${p.name}">` +
+          `<span class="portal-name-text">${p.name}</span>` +
+        `</div></td>` +
+        `<td style="text-align:center"><span class="${badgeCls}">${badgeTxt}</span></td>` +
+        `<td style="text-align:right">` +
+          `<a class="open-rate-link" href="${p.url(retailer)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">` +
+            `↗` +
+          `</a>` +
+        `</td>`;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById('cashbackResults').style.display = 'block';
+    buildPicker(retailer);
+  }
+
+  function openAllPortals() {
+    if (!_currentRetailer) return;
+    PORTALS.forEach(p => window.open(p.url(_currentRetailer), '_blank', 'noopener'));
+  }
+
+  // ══ SMART CARD PICKER ═════════════════════════════════════
+
+  const CARD_META = {
+    chase:             { name: 'Chase Freedom Flex', shortName: 'Chase',    domain: 'chase.com' },
+    citi:              { name: 'Citi Dividend',       shortName: 'Citi',     domain: 'citi.com' },
+    disc:              { name: 'Discover IT',         shortName: 'Discover', domain: 'discover.com' },
+    usb:               { name: 'US Bank Cash+',       shortName: 'US Bank',  domain: 'usbank.com' },
+    'paypal-varun':    { name: 'PayPal (Varun)',      shortName: 'PayPal·V', domain: 'paypal.com' },
+    'paypal-aiswarya': { name: 'PayPal (Aiswarya)',   shortName: 'PayPal·A', domain: 'paypal.com' },
+    bilt:              { name: 'Bilt Obsidian',       shortName: 'Bilt',     domain: 'biltrewards.com' },
+  };
+
+  // Retailer → category-key map (keyword match, case-insensitive)
+  const RETAILER_CAT_MAP = {
+    // Gas / Fuel
+    'shell':['gas'],'bp':['gas'],'chevron':['gas'],'exxon':['gas'],'mobil':['gas'],
+    'sunoco':['gas'],'speedway':['gas'],'circle k':['gas'],'wawa':['gas','fast_food'],
+    '7-eleven':['gas'],'marathon':['gas'],'pilot':['gas'],'flying j':['gas'],
+    'love\'s':['gas'],'casey\'s':['gas'],'kwik trip':['gas'],
+    // Grocery
+    'walmart':['grocery','dept_store'],'target':['grocery','dept_store'],
+    'kroger':['grocery'],'publix':['grocery'],'safeway':['grocery'],
+    'whole foods':['grocery'],'trader joe':['grocery'],'aldi':['grocery'],
+    'costco':['grocery'],'sam\'s club':['grocery'],'heb':['grocery'],
+    'wegmans':['grocery'],'meijer':['grocery'],'sprouts':['grocery'],
+    'food lion':['grocery'],'giant':['grocery'],'stop & shop':['grocery'],
+    'instacart':['grocery'],'shipt':['grocery'],'fresh market':['grocery'],
+    // Restaurants / Dining
+    'mcdonald':['restaurant','fast_food'],'starbucks':['restaurant','fast_food'],
+    'chipotle':['restaurant'],'subway':['restaurant','fast_food'],
+    'chick-fil-a':['restaurant','fast_food'],'taco bell':['restaurant','fast_food'],
+    'domino':['restaurant','fast_food'],'pizza hut':['restaurant','fast_food'],
+    'panera':['restaurant'],'dunkin':['restaurant','fast_food'],
+    'olive garden':['restaurant'],'applebee':['restaurant'],
+    'ihop':['restaurant'],'denny':['restaurant'],
+    'cheesecake factory':['restaurant'],'texas roadhouse':['restaurant'],
+    'outback':['restaurant'],'red lobster':['restaurant'],
+    'five guys':['restaurant','fast_food'],'shake shack':['restaurant'],
+    'wingstop':['restaurant','fast_food'],'panda express':['restaurant','fast_food'],
+    'popeyes':['restaurant','fast_food'],'raising cane':['restaurant','fast_food'],
+    'sonic':['restaurant','fast_food'],'arby':['restaurant','fast_food'],
+    'burger king':['restaurant','fast_food'],'wendy':['restaurant','fast_food'],
+    'kfc':['restaurant','fast_food'],'papa john':['restaurant','fast_food'],
+    'little caesar':['restaurant','fast_food'],'dairy queen':['restaurant','fast_food'],
+    'in-n-out':['restaurant','fast_food'],'chili':['restaurant'],
+    'ruby tuesday':['restaurant'],'waffle house':['restaurant'],
+    'cracker barrel':['restaurant'],'benihana':['restaurant'],
+    'p.f. chang':['restaurant'],'sweetgreen':['restaurant'],
+    'noodles':['restaurant'],'qdoba':['restaurant','fast_food'],
+    'jersey mike':['restaurant'],'firehouse':['restaurant'],
+    'potbelly':['restaurant'],'jason\'s deli':['restaurant'],
+    // Drug Stores
+    'cvs':['drugstore'],'walgreens':['drugstore'],
+    'rite aid':['drugstore'],'duane reade':['drugstore'],
+    // Home Improvement
+    'home depot':['home_improvement'],'lowe':['home_improvement'],
+    'menards':['home_improvement'],'ace hardware':['home_improvement'],
+    'true value':['home_improvement'],'harbor freight':['home_improvement'],
+    // Clothing / Apparel
+    'macy':['clothing','dept_store'],'nordstrom':['clothing','dept_store'],
+    'bloomingdale':['clothing','dept_store'],'saks':['clothing'],
+    'neiman marcus':['clothing'],'tj maxx':['clothing'],
+    'marshalls':['clothing'],'ross':['clothing'],'burlington':['clothing'],
+    'h&m':['clothing'],'zara':['clothing'],'gap':['clothing'],
+    'old navy':['clothing'],'banana republic':['clothing'],
+    'j.crew':['clothing'],'anthropologie':['clothing'],
+    'urban outfitters':['clothing'],'express':['clothing'],
+    'forever 21':['clothing'],'victoria':['clothing'],
+    'ralph lauren':['clothing'],'tommy hilfiger':['clothing'],
+    'nike':['clothing','sporting'],'adidas':['clothing','sporting'],
+    'under armour':['clothing','sporting'],'lululemon':['clothing','sporting'],
+    'patagonia':['clothing','sporting'],'north face':['clothing','sporting'],
+    'vans':['clothing'],'converse':['clothing'],
+    // Department Stores
+    'jcpenney':['dept_store','clothing'],'kohl':['dept_store','clothing'],
+    'belk':['dept_store','clothing'],'dillard':['dept_store','clothing'],
+    // Electronics
+    'best buy':['electronics'],'apple store':['electronics'],
+    'microsoft store':['electronics'],'b&h':['electronics'],'newegg':['electronics'],
+    // Online / General
+    'amazon':['online'],'ebay':['online'],'etsy':['online'],
+    'walmart.com':['online','grocery'],'target.com':['online','grocery'],
+    // Streaming / TV / Internet
+    'netflix':['streaming'],'hulu':['streaming'],'disney':['streaming','entertainment'],
+    'hbo':['streaming'],'spotify':['streaming'],'apple tv':['streaming'],
+    'paramount':['streaming'],'peacock':['streaming'],'youtube premium':['streaming'],
+    'sling':['streaming'],'fubo':['streaming'],'xfinity':['utilities','streaming'],
+    'spectrum':['utilities','streaming'],'comcast':['utilities'],'cox':['utilities'],
+    'directv':['utilities','streaming'],'dish':['utilities','streaming'],
+    // Cell Phone
+    'at&t':['cell_phone'],'verizon':['cell_phone'],'t-mobile':['cell_phone'],
+    'sprint':['cell_phone'],'google fi':['cell_phone'],'mint mobile':['cell_phone'],
+    // Travel / Flights / Hotels
+    'united':['travel'],'delta':['travel'],'american airlines':['travel'],
+    'southwest':['travel'],'jetblue':['travel'],'spirit':['travel'],
+    'frontier':['travel'],'alaska airlines':['travel'],
+    'marriott':['travel'],'hilton':['travel'],'hyatt':['travel'],
+    'ihg':['travel'],'wyndham':['travel'],'airbnb':['travel'],
+    'expedia':['travel'],'booking':['travel'],'hotels.com':['travel'],
+    'priceline':['travel'],'orbitz':['travel'],'kayak':['travel'],'vrbo':['travel'],
+    // Rideshare / Transit
+    'uber':['rideshare','transit'],'lyft':['rideshare','transit'],
+    'uber eats':['restaurant'],'doordash':['restaurant'],'grubhub':['restaurant'],
+    'amtrak':['transit','travel'],'greyhound':['transit','travel'],
+    // Health & Beauty
+    'ulta':['health_beauty'],'sephora':['health_beauty'],
+    'sally beauty':['health_beauty'],'bath & body':['health_beauty'],
+    // Gym / Fitness
+    'planet fitness':['gym'],'la fitness':['gym'],'anytime fitness':['gym'],
+    'orangetheory':['gym'],'equinox':['gym'],'crunch':['gym'],
+    'ymca':['gym'],'lifetime':['gym'],'gold\'s':['gym'],'f45':['gym'],
+    // Furniture
+    'ikea':['furniture'],'wayfair':['furniture'],'ashley':['furniture'],
+    'west elm':['furniture'],'pottery barn':['furniture'],'cb2':['furniture'],
+    'restoration hardware':['furniture'],'crate & barrel':['furniture'],
+    'article':['furniture'],
+    // Sporting Goods
+    'dick\'s':['sporting'],'rei':['sporting'],'bass pro':['sporting'],
+    'academy sports':['sporting'],'cabela':['sporting'],
+    // Ground Transportation / Car Rental
+    'hertz':['ground_transport','travel'],'enterprise':['ground_transport','travel'],
+    'avis':['ground_transport','travel'],'budget rent':['ground_transport','travel'],
+    'national car':['ground_transport','travel'],'alamo':['ground_transport','travel'],
+    'sixt':['ground_transport','travel'],
+    // Movie Theaters
+    'amc theater':['entertainment'],'regal':['entertainment'],'cinemark':['entertainment'],
+    'amc':['entertainment'],
+  };
+
+  // US Bank selection → category keys
+  const USB5_KEY = {
+    'TV, Internet & Streaming':['streaming'],'Home Utilities':['utilities'],
+    'Cell Phone Providers':['cell_phone'],'Department Stores':['dept_store'],
+    'Electronics Stores':['electronics'],'Sporting Goods Stores':['sporting'],
+    'Movie Theaters':['entertainment'],'Gyms / Fitness Centers':['gym'],
+    'Furniture Stores':['furniture'],'Ground Transportation':['ground_transport'],
+    'Select Clothing Stores':['clothing'],'Fast Food':['restaurant','fast_food'],
+  };
+  const USB2_KEY = {
+    'Gas Stations & EV Charging':['gas'],'Grocery Stores':['grocery'],'Restaurants':['restaurant'],
+  };
+  // PayPal selection → category keys
+  const PP_KEY = {
+    'Grocery Stores':['grocery'],'Restaurants':['restaurant'],
+    'Gas/Fuel Stations':['gas'],'Clothing & Apparel':['clothing'],
+    'Rideshare & Public Transit':['rideshare','transit'],'Health & Beauty':['health_beauty'],
+  };
+
+  // Build full card-coverage list from current selections
+  function buildCoverage() {
+    const usb5a = document.getElementById('q3-5a')?.value;
+    const usb5b = document.getElementById('q3-5b')?.value;
+    const usb2  = document.getElementById('q3-2')?.value;
+    const ppV   = document.getElementById('paypal-varun-cat')?.value;
+    const ppA   = document.getElementById('paypal-aiswarya-cat')?.value;
+
+    const cov = [
+      { card:'chase', cats:['gas','transit','entertainment'],     rate:'5%', pct:5, note:'Q3 2026 · up to $1,500' },
+      { card:'citi',  cats:['gas','home_improvement'],            rate:'5%', pct:5, note:'Q3 2026 · $6,000 annual cap' },
+      { card:'disc',  cats:['gas','travel','drugstore'],          rate:'5%', pct:5, note:'Q3 2026 · up to $1,500' },
+      { card:'bilt',  cats:['restaurant'],                        rate:'3x pts', pct:3, note:'Always · no cap' },
+      { card:'bilt',  cats:['travel'],                            rate:'2x pts', pct:2, note:'Always · no cap' },
+    ];
+    if (usb5a && USB5_KEY[usb5a]) cov.push({ card:'usb', cats:USB5_KEY[usb5a], rate:'5%', pct:5, note:'Your pick · up to $2,000' });
+    if (usb5b && usb5b!==usb5a && USB5_KEY[usb5b]) cov.push({ card:'usb', cats:USB5_KEY[usb5b], rate:'5%', pct:5, note:'Your pick · up to $2,000' });
+    if (usb2  && USB2_KEY[usb2])  cov.push({ card:'usb', cats:USB2_KEY[usb2],  rate:'2%', pct:2, note:'Your 2% pick' });
+    if (ppV   && PP_KEY[ppV])     cov.push({ card:'paypal-varun', cats:PP_KEY[ppV], rate:'5%', pct:5, note:'Monthly · up to $1,000' });
+    if (ppA   && PP_KEY[ppA])     cov.push({ card:'paypal-aiswarya', cats:PP_KEY[ppA], rate:'5%', pct:5, note:'Monthly · up to $1,000' });
+    return cov;
+  }
+
+  // Find categories for a retailer name
+  function getRetailerCats(retailer) {
+    const r = retailer.toLowerCase();
+    const cats = new Set();
+    for (const [kw, ks] of Object.entries(RETAILER_CAT_MAP)) {
+      if (r.includes(kw) || kw.includes(r)) ks.forEach(k => cats.add(k));
+    }
+    return [...cats];
+  }
+
+  // Match categories against the user's active cards
+  function getRetailerMatches(cats) {
+    const cov = buildCoverage();
+    const hits = [];
+    const seen = new Set();
+    cats.forEach(cat => {
+      cov.forEach(c => {
+        if (!c.cats.includes(cat)) return;
+        const key = c.card + '|' + c.rate;
+        if (seen.has(key)) return;
+        seen.add(key);
+        hits.push(c);
+      });
+    });
+    hits.sort((a, b) => b.pct - a.pct);
+    return hits;
+  }
+
+  // ── Retailer-mode picker ──────────────────────────────────
+  function buildRetailerPicker(retailer) {
+    const grid = document.getElementById('pickerGrid');
+    document.getElementById('pickerTitle').textContent    = '💡 Best Card for ' + retailer;
+    document.getElementById('pickerSubtitle').textContent = 'Based on your current category selections';
+
+    const cats    = getRetailerCats(retailer);
+    const matches = cats.length ? getRetailerMatches(cats) : [];
+
+    if (!matches.length) {
+      const catList = cats.length ? ` (category: ${cats.join(', ')})` : '';
+      grid.innerHTML =
+        `<div class="no-match-box">` +
+          `<strong>No 5%+ category match found for "${retailer}"${catList}.</strong><br>` +
+          `Most cards earn 1% here. Check the cashback portals above — they often offer ` +
+          `3–15% through their portal regardless of card category.` +
+        `</div>`;
+      return;
+    }
+
+    grid.innerHTML =
+      `<table class="picker-match-table">` +
+        `<thead><tr><th>Card</th><th>Rate</th><th>Notes</th></tr></thead>` +
+        `<tbody>` +
+        matches.map(m => {
+          const meta = CARD_META[m.card];
+          const badge = m.pct >= 5 ? 'match-rate-badge' : 'match-rate-badge rate-mid';
+          return `<tr>` +
+            `<td><div class="match-card-cell">` +
+              `<img class="match-card-logo" src="https://logo.clearbit.com/${meta.domain}" onerror="this.style.display='none'" alt="${meta.shortName}">` +
+              `<span class="match-card-name">${meta.name}</span>` +
+            `</div></td>` +
+            `<td><span class="${badge}">${m.rate}</span></td>` +
+            `<td><span class="match-note-text">${m.note}</span></td>` +
+          `</tr>`;
+        }).join('') +
+        `</tbody></table>`;
+  }
+
+  // ── General-mode picker (all selected 5% categories) ─────
+  function buildGeneralPicker() {
+    const grid = document.getElementById('pickerGrid');
+    document.getElementById('pickerTitle').textContent    = '💡 Best Card to Use';
+    document.getElementById('pickerSubtitle').textContent = 'Based on your current 5% category selections — search a retailer above to see tailored picks';
+
+    const STATIC_CATS = [
+      { icon:'⛽', cat:'Gas & EV Charging',        card:'chase',  rate:'5%' },
+      { icon:'🚌', cat:'Public Transit',            card:'chase',  rate:'5%' },
+      { icon:'🎭', cat:'Live Entertainment',        card:'chase',  rate:'5%' },
+      { icon:'⛽', cat:'Gas Stations',              card:'citi',   rate:'5%' },
+      { icon:'🏠', cat:'Home Improvement',          card:'citi',   rate:'5%' },
+      { icon:'⛽', cat:'Gas & EV (Discover)',       card:'disc',   rate:'5%' },
+      { icon:'🚗', cat:'Transportation & Flights',  card:'disc',   rate:'5%' },
+      { icon:'💊', cat:'Drug Stores',               card:'disc',   rate:'5%' },
+      { icon:'🍽️', cat:'Restaurants (dining)',      card:'bilt',   rate:'3x pts' },
+      { icon:'✈️', cat:'Travel',                    card:'bilt',   rate:'2x pts' },
+    ];
+    const rows = [...STATIC_CATS];
+
+    const usb5a = document.getElementById('q3-5a')?.value;
+    const usb5b = document.getElementById('q3-5b')?.value;
+    const usb2  = document.getElementById('q3-2')?.value;
+    if (usb5a) rows.push({ icon:'📺', cat:usb5a,            card:'usb',            rate:'5%' });
+    if (usb5b && usb5b!==usb5a) rows.push({ icon:'🛒', cat:usb5b, card:'usb',      rate:'5%' });
+    if (usb2)  rows.push({ icon:'💳', cat:usb2 + ' (2%)',   card:'usb',            rate:'2%' });
+    const ppV = document.getElementById('paypal-varun-cat')?.value;
+    const ppA = document.getElementById('paypal-aiswarya-cat')?.value;
+    if (ppV) rows.push({ icon:'💙', cat:ppV,  card:'paypal-varun',    rate:'5%' });
+    if (ppA && ppA!==ppV) rows.push({ icon:'💙', cat:ppA, card:'paypal-aiswarya', rate:'5%' });
+
+    grid.innerHTML = rows.map(r => {
+      const meta = CARD_META[r.card];
+      return `<div class="picker-row">` +
+        `<span class="picker-cat-icon">${r.icon}</span>` +
+        `<div class="picker-cat-info">` +
+          `<div class="picker-cat-name" title="${r.cat}">${r.cat}</div>` +
+          `<div class="picker-cat-rate">${r.rate}</div>` +
+        `</div>` +
+        `<img class="picker-card-logo" src="https://logo.clearbit.com/${meta.domain}" onerror="this.style.display='none'" alt="${meta.shortName}">` +
+        `<span class="picker-card-name">${meta.shortName}</span>` +
+      `</div>`;
+    }).join('');
+  }
+
+  function buildPicker(retailer) {
+    if (retailer) {
+      document.getElementById('pickerSection').style.display = '';
+      buildRetailerPicker(retailer);
+    }
+    // When called without a retailer (on load), keep the section hidden
+  }
+
+  // ── Init ───────────────────────────────────────────────────
+  loadAll();
+</script>
+
+</body>
+</html>
